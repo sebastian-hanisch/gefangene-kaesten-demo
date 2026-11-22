@@ -184,7 +184,7 @@ st.dataframe(table_data, hide_index=True, width="stretch", column_config={
     "Einzelchance (Simulation)": st.column_config.NumberColumn(format="%.1f %%"),
 })
 st.caption(f"Gespielt: {V.thousands(settings.runs)} Anordnungen mit Zufalls-Seed {settings.seed}. Die Einzelchance ist der Anteil der Gefangenen mit Erfolg. "
-           "„Exakt“ ist gerechnet (Rekursion über die Zyklen, Binomialformel, Permanent), „Simulation“ ist gezählt.")
+           "„Exakt“ ist gerechnet (Rekursion über die Zyklen, Binomialformel, Permanente), „Simulation“ ist gezählt.")
 
 st.plotly_chart(Z.build_pmf(settings.n, view.pmf_cycle, view.pmf_random, view.hist_fixed), width="stretch", key="pmf_chart")
 st.caption(f"Wie viele Gefangene Erfolg haben. **Zufall** (Linie, Binomial): eine Glockenform um den Mittelwert; alle zusammen: {V.prob(view.exact[C.STRAT_RANDOM].p_all)}. **Zyklus-Strategie** (Balken): die Erfolge sind gekoppelt, "
@@ -314,7 +314,7 @@ st.markdown(
 | **Alle haben dasselbe m** | Für ungleiche Zahlen erlaubter Kästen ist hier nichts gerechnet und die Optimalität der Zyklus-Strategie nicht untersucht. | – |
 | **Optimalität** | Dass keine Strategie die Zyklus-Strategie übertrifft, wird laut Sekundärquellen in der Literatur bewiesen (Curtin und Warshauer; deren Volltext wurde nicht gelesen, Quellenangabe in der README) und ist hier weder bewiesen noch übernommen. Die Demo prüft das nur durch Aufzählung aller Strategien in den Tests, für n = 3 und n = 4 mit höchstens 2 Kästen je Person. | – |
 | **Der Helfer sieht alle Zettel** | Er greift nur ein, wenn die erlaubten Vertauschungen für ein Gelingen aller reichen; andernfalls bleibt die Anordnung, wie sie ist. Seine Wirkung ist nur für die Zyklus-Strategie gerechnet (bei Zufall wäre er wirkungslos, bei festen Kästen nicht). | – |
-| **Feste Kästen sind ein Beispiel** | Gemeint sind die Fenster „Kasten i bis i + m − 1“; andere feste Zuordnungen haben andere Zahlen (die Anzahl passender Anordnungen ist stets der Permanent der Zuordnungsmatrix). Exakt nur bis n = 20. | – |
+| **Feste Kästen sind ein Beispiel** | Gemeint sind die Fenster „Kasten i bis i + m − 1“; andere feste Zuordnungen haben andere Zahlen (die Anzahl passender Anordnungen ist stets die Permanente der Zuordnungsmatrix). Exakt nur bis n = 20. | – |
 | **Menschen und Gefängnisse** | Die Aufgabe ist ein Gedankenspiel; die Demo sagt nichts über Menschen, Gedächtnis oder Aufsicht. | – |
     """
 )

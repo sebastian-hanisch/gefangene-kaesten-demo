@@ -16,14 +16,14 @@ Die Demo ordnet das ein: Wie viele Kästen braucht das Team (E1), hängt der Wer
 - **Drei Strategien.** *Zufall*: jeder wählt *m* Kästen zufällig. *Feste Kästen*: Gefangener *i* öffnet die Kästen *i*, *i* + 1, …, *i* + *m* − 1 (zyklisch), ein Beispiel für eine feste Zuordnung ohne Nachschlagen. *Zyklus-Strategie*: wie oben.
 - **Wer legt die Zettel?** Zufall; der **Wärter**, der die Strategie kennt (gegen die Zyklus-Strategie ein einziger Zyklus aus *n* Kästen, gegen feste Kästen jeder Zettel knapp außerhalb des Fensters); der Wärter, aber das Team hat die Kästen vorab **geheim umnummeriert** (es nennt den Kasten *j* in Wirklichkeit ρ(*j*) und sieht die Anordnung *q∘ρ*).
 - **Helfer.** Ein Helfer sieht alle Zettel und darf vor Beginn bis zu *k* Mal (0 bis 3) die Zettel zweier Kästen vertauschen. Er greift nur ein, wenn die Vertauschungen für ein Gelingen aller reichen; gerechnet wird seine Wirkung nur für die Zyklus-Strategie (bei Zufall wäre er wirkungslos, bei festen Kästen nicht).
-- **Exakt und gespielt.** Die Gewinnchance der Zyklus-Strategie kommt aus einer Rekursion über den Zyklus des ersten Kastens (jede Länge hat die Wahrscheinlichkeit 1/*N*); daneben läuft eine Simulation mit SplitMix64 (feste Zufalls-Seeds). Die Zufalls-Strategie ist (*m*/*n*)ⁿ; die Gewinnchance fester Kästen ist der Permanent der Zuordnungsmatrix geteilt durch *n*!, **exakt gerechnet nur bis n = 20**. Mathematik und Annahmen: Expander **📐 Mathematische Formulierung** und Abschnitt **🚧 Wo die Annahmen enden** in der App.
+- **Exakt und gespielt.** Die Gewinnchance der Zyklus-Strategie kommt aus einer Rekursion über den Zyklus des ersten Kastens (jede Länge hat die Wahrscheinlichkeit 1/*N*); daneben läuft eine Simulation mit SplitMix64 (feste Zufalls-Seeds). Die Zufalls-Strategie ist (*m*/*n*)ⁿ; die Gewinnchance fester Kästen ist die Permanente der Zuordnungsmatrix geteilt durch *n*!, **exakt gerechnet nur bis n = 20**. Mathematik und Annahmen: Expander **📐 Mathematische Formulierung** und Abschnitt **🚧 Wo die Annahmen enden** in der App.
 
 ## Methodik
 
 | Einheit | Datei | Anmerkung |
 |---|---|---|
 | Zyklen, wörtliche Strategie, Vertauschungskosten und -plan | `gfk_cycles.py` | Zeigerverdopplung für viele Anordnungen; die wörtliche Fassung (`follow_boxes`) ist der Maßstab der Tests |
-| Rekursionen und Formeln | `gfk_exact.py` | in Brüchen für die Tests (`exact=True`); Permanent fester Fenster per Teilmengen-DP |
+| Rekursionen und Formeln | `gfk_exact.py` | in Brüchen für die Tests (`exact=True`); Permanente fester Fenster per Teilmengen-DP |
 | Simulation | `gfk_simulation.py` | vektorisiert, Blöcke zu 2.000 Läufen, eigener Strom je Zweck (`gfk_scenario.stream_seed`) |
 | Kennzahlen, Verdikte | `gfk_evaluation.py` | Verdikte als reine Funktionen (Art, Text) |
 | Experimente E1 bis E4 | `gfk_experiments.py` | exakte Reihen plus Nachspielen auf Knopfdruck |
@@ -65,7 +65,7 @@ Alle Zahlen sind eigene Rechnung unter den genannten Voraussetzungen (gleichvert
 ## Verifikation
 
 - **Kern:** Zyklen, wörtliche Strategie, Zeigerverdopplung gegen die Schleife, Vertauschungskosten und -plan an der Mini-Anordnung (`tests/conftest.py`) und an Zufallsanordnungen; Rekursion gegen Handrechnung (*n* = 2, 3, 4).
-- **Orakel** (`tests/test_oracle_gefangene_kaesten.py`): Aufzählung aller Anordnungen für *n* = 2 bis 9 gegen die Rekursion (in Brüchen) und gegen die Formel 1 − Σ 1/*k*; Summe über alle Zyklentypen (Partitionen von *n*, *n* ≤ 25) gegen die Rekursion; Stirling-Zahlen erster Art gegen die Aufzählung der Zyklenzahl und die Erwartung *H*ₙ; Permanent fester Fenster gegen Aufzählung und die Formel von Ryser; Verteilung der Erfolge und der Kosten gemeinsam gegen die Aufzählung; Vertauschungen gegen die Aufzählung aller Folgen; Umnummerierung gegen die Aufzählung aller Umnummerierungen. `tests/test_oracle_optimality.py`: beste Strategie für *n* = 3 und *n* = 4 durch Aufzählung aller Entscheidungsbäume.
+- **Orakel** (`tests/test_oracle_gefangene_kaesten.py`): Aufzählung aller Anordnungen für *n* = 2 bis 9 gegen die Rekursion (in Brüchen) und gegen die Formel 1 − Σ 1/*k*; Summe über alle Zyklentypen (Partitionen von *n*, *n* ≤ 25) gegen die Rekursion; Stirling-Zahlen erster Art gegen die Aufzählung der Zyklenzahl und die Erwartung *H*ₙ; Permanente fester Fenster gegen Aufzählung und die Formel von Ryser; Verteilung der Erfolge und der Kosten gemeinsam gegen die Aufzählung; Vertauschungen gegen die Aufzählung aller Folgen; Umnummerierung gegen die Aufzählung aller Umnummerierungen. `tests/test_oracle_optimality.py`: beste Strategie für *n* = 3 und *n* = 4 durch Aufzählung aller Entscheidungsbäume.
 - **Simulation:** gegen die exakten Werte in einem Band von 4,5 Standardabweichungen (feste Seeds); die Zufalls-Strategie wörtlich mit gezogenen Teilmengen; jede Variante (Wärter, Umnummerierung, Helfer) weicht auf mindestens einer Instanz von ihrer Nachbarvariante ab (Zweig-Tests).
 - **Eigenschaften** (`tests/test_eigenschaften_gefangene_kaesten.py`): Zyklus-Strategie schlägt Zufall für alle *n* bis 30 und *m* < *n*; Monotonie in *m* und in den Vertauschungen; Invarianz unter gleichzeitiger Umbenennung von Gefangenen und Kästen; Misserfolge kommen in ganzen Zyklen über *m*; Mittel der Erfolge gleich *m*.
 - **Verdikte, Randfälle, Presets:** jede Zahl im Text der Verdikte an Handwerten (`tests/test_verdicts.py`); *n* = 1, 2, *m* = 1, *m* = *n*, ungerade *n* (`tests/test_edge_cases.py`); alle Presets vollständig und mit unterschiedlichen Werten.
@@ -83,7 +83,7 @@ Alle Zahlen sind eigene Rechnung unter den genannten Voraussetzungen (gleichvert
 | `app.py` | Streamlit-App |
 | `gfk_constants.py` | Regler-Grenzen, feste Annahmen, Farben, Raster der Experimente, Presets |
 | `gfk_cycles.py` | Zyklen, wörtliche Strategie, Vertauschungskosten und -plan |
-| `gfk_exact.py` | Rekursionen, Formeln, Permanent fester Fenster |
+| `gfk_exact.py` | Rekursionen, Formeln, Permanente fester Fenster |
 | `gfk_simulation.py` | Simulation der drei Strategien |
 | `gfk_evaluation.py` | Kennzahlen, Formate, Verdikte |
 | `gfk_experiments.py` | Experimente E1 bis E4 |
@@ -106,7 +106,7 @@ Alle Zahlen sind eigene Rechnung unter den genannten Voraussetzungen (gleichvert
 
 ## Abgrenzung
 
-[`permanente-demo`](https://github.com/sebastian-hanisch/permanente-demo) zählt perfekte Paarungen über die Permanente und führt Derangements nur als Matrixbeispiel (J − I) ein; hier erscheint der Permanent nur als Zählung der Anordnungen, in denen feste Kästen gewinnen, und die Statistik zufälliger Permutationen (Zyklen) ist der Kern. `fokalpunkt-demo` und die übrigen Stücke der Koordinationsspiele-Reihe behandeln Eigennutz, Gleichgewichte und Lernen; hier gilt ein gemeinsames Ziel und es geht um Wahrscheinlichkeiten.
+[`permanente-demo`](https://github.com/sebastian-hanisch/permanente-demo) zählt perfekte Paarungen über die Permanente und führt Derangements nur als Matrixbeispiel (J − I) ein; hier erscheint die Permanente nur als Zählung der Anordnungen, in denen feste Kästen gewinnen, und die Statistik zufälliger Permutationen (Zyklen) ist der Kern. `fokalpunkt-demo` und die übrigen Stücke der Koordinationsspiele-Reihe behandeln Eigennutz, Gleichgewichte und Lernen; hier gilt ein gemeinsames Ziel und es geht um Wahrscheinlichkeiten.
 
 ## Lokal ausführen
 

@@ -99,7 +99,7 @@ je den Zettel mit ihrer eigenen Nummer; jeder darf höchstens **50 Kästen** öf
 0,5 hoch 100 (7,9·10⁻³¹). Wer nach der **Zyklus-Strategie** sucht, gewinnt mit rund **31 %**, und jeder Einzelne hat dabei trotzdem nur die Chance **50 %**: **die Chancen sind gleich, nur die Erfolge sind gekoppelt.**
 
 Die Demo vergleicht drei Strategien (**Zufall**, **feste Kästen**, **Zyklus**), zeigt die **Zyklen** der Anordnung, fragt, was ein **Wärter** ausrichtet, der die Strategie kennt, und was ein **Helfer** bringt,
-der vorab zwei Zettel vertauschen darf. Gerechnet wird exakt (Rekursion über die Zyklen) und nachgespielt (Simulation); das Rätsel ist ein **Lehrbuchresultat**, die Demo ordnet es nur ein.
+der vorab zwei Zettel vertauschen darf. Gerechnet wird exakt (Rekursion über die Zyklen) und nachgespielt (Simulation); das Rätsel ist ein **bekanntes Resultat** (Quellen in der README), die Demo ordnet es nur ein.
 **Das Modell ist eine Rechenaufgabe mit idealisierten Annahmen, keine Aussage über Menschen.**
 
 Weiter unten: vier Tabs mit je einem **🔬 Experiment**, **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
@@ -239,7 +239,7 @@ with tab1:
             live1 = _e1_live(settings.n, settings.runs, settings.seed)
         table([{"Anteil der Kästen": f"{r['share']} %", "m": r["m"], "exakt": V.prob(x["cycle"]), "gespielt": f"{V.thousands(r['hits'])} von {V.thousands(r['runs'])}", "Anteil": V.prob(r["hits"] / r["runs"])}
                for r, x in zip(live1, rows1)])
-        st.caption("Bei seltenen Ereignissen ist der gezählte Anteil grob: wenige Treffer sagen wenig (0 Treffer heißt nur: seltener als etwa 1 von den gespielten Läufen).")
+        st.caption("Bei seltenen Ereignissen ist der gezählte Anteil grob: wenige Treffer sagen wenig (0 Treffer in N gespielten Läufen heißt nur: mit 95 % Sicherheit seltener als etwa 3 von N Läufen).")
 
 # --- Tab 2 ---------------------------------------------------------------------------------------------------------------------------------
 with tab2:
@@ -312,7 +312,7 @@ st.markdown(
 | **Die Zettel liegen gleichverteilt** (alle Anordnungen gleich wahrscheinlich) | Bei einem Wärter, der die Strategie kennt, scheitert die Zyklus-Strategie für m < n ohne Helfer sicher (E3). Eine geheime gemeinsame Umnummerierung stellt die Gleichverteilung her: das Team braucht dafür vorab einen gemeinsamen Zufall. | – |
 | **Eine Strategie wird vorab festgelegt, danach keine Verständigung** | Dürften die Gefangenen nach dem ersten Öffnen etwas mitteilen, wäre das ein anderes Rätsel (hier nicht gerechnet). | – |
 | **Alle haben dasselbe m** | Für ungleiche Zahlen erlaubter Kästen ist hier nichts gerechnet und die Optimalität der Zyklus-Strategie nicht untersucht. | – |
-| **Optimalität** | Dass keine Strategie die Zyklus-Strategie übertrifft, wird laut Sekundärquellen in der Literatur bewiesen (Curtin und Warshauer; deren Volltext wurde nicht gelesen, Quellenangabe in der README) und ist hier weder bewiesen noch übernommen. Die Demo prüft das nur durch Aufzählung aller Strategien in den Tests, für n = 3 und n = 4 mit höchstens 2 Kästen je Person. | – |
+| **Optimalität** | Dass keine Strategie die Zyklus-Strategie übertrifft, haben nach Mendlovic (arXiv 2407.07190) Curtin und Warshauer (2006) bewiesen; die Demo zitiert das nur (Quellen in der README) und prüft es selbst durch Aufzählung aller Strategien in den Tests für n = 3 und n = 4 mit höchstens 2 Kästen je Person. | – |
 | **Der Helfer sieht alle Zettel** | Er greift nur ein, wenn die erlaubten Vertauschungen für ein Gelingen aller reichen; andernfalls bleibt die Anordnung, wie sie ist. Seine Wirkung ist nur für die Zyklus-Strategie gerechnet (bei Zufall wäre er wirkungslos, bei festen Kästen nicht). | – |
 | **Feste Kästen sind ein Beispiel** | Gemeint sind die Fenster „Kasten i bis i + m − 1“; andere feste Zuordnungen haben andere Zahlen (die Anzahl passender Anordnungen ist stets die Permanente der Zuordnungsmatrix). Exakt nur bis n = 20. | – |
 | **Menschen und Gefängnisse** | Die Aufgabe ist ein Gedankenspiel; die Demo sagt nichts über Menschen, Gedächtnis oder Aufsicht. | – |

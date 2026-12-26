@@ -2,7 +2,7 @@
 
 **[→ Demo live ausprobieren](https://sebastianhanisch-gefangene-kaesten-demo.streamlit.app/)**
 
-Eine Demo zu Teamrätseln, für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Ein Team hat **ein gemeinsames Ziel**, darf **vorher eine Strategie absprechen** und handelt dann **ohne Verständigung**. Das Rätsel hier ist ein **Lehrbuchresultat** (bekannt); die Demo rechnet es exakt nach, zeigt die Zyklen, vergleicht drei Strategien und fragt, was ein Wärter und was ein Helfer ändern. Es ist eine **Rechenaufgabe mit idealisierten Annahmen, keine Aussage über Menschen.**
+Eine Demo zu Teamrätseln, für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Ein Team hat **ein gemeinsames Ziel**, darf **vorher eine Strategie absprechen** und handelt dann **ohne Verständigung**. Das Rätsel hier ist ein **bekanntes Resultat** (Quellen unten); die Demo rechnet es exakt nach, zeigt die Zyklen, vergleicht drei Strategien und fragt, was ein Wärter und was ein Helfer ändern. Es ist eine **Rechenaufgabe mit idealisierten Annahmen, keine Aussage über Menschen.**
 
 ## Warum dieses Problem
 
@@ -48,9 +48,10 @@ Alle Zahlen sind eigene Rechnung unter den genannten Voraussetzungen (gleichvert
 
 ## Quellen
 
-- **Bekannt (Lehrbuch):** Zyklenstruktur zufälliger Permutationen (Länge des Zyklus eines festen Elements gleichverteilt, ein Zyklus über *n*/2 mit Wahrscheinlichkeit 1/*L*), harmonische Zahlen, Permanente. Die Zyklus-Strategie wird in der Literatur als Lösung des Rätsels geführt.
-- Curtin, E.; Warshauer, M.: „The Locker Puzzle“, *The Mathematical Intelligencer* 28 (2006), S. 28–31. **Geprüft** ist nur die Fundstelle und der Grenzwert 1 − ln 2 für 2*n* Gefangene mit *n* Kästen (über den MathWorld-Eintrag „100 Prisoners Problem“, der diese Arbeit nennt). Dass dort die Optimalität der Zyklus-Strategie bewiesen wird, steht nur in Sekundärquellen (ein Blog), der Volltext wurde **nicht gelesen**; die Demo übernimmt deshalb die Optimalität nicht als Aussage und prüft sie nur für *n* = 3 und *n* = 4 durch Aufzählung.
-- Zu Urheberschaft und Herkunft der Aufgabe macht die Demo keine Angabe (nicht geprüft, Stand 2026-11-08).
+- Die benutzten Eigenschaften zufälliger Permutationen (Länge des Zyklus eines festen Elements gleichverteilt, ein Zyklus der Länge *L* > *n*/2 mit Wahrscheinlichkeit 1/*L*) und die Permanente sind hier selbst hergeleitet und durch Aufzählung geprüft. Die Zyklus-Strategie (dort „pointer-following“ oder „key strategy“) wird in der Literatur als Lösung des Rätsels geführt.
+- Mendlovic, U.: „The Prisoners and the Swap: Less than Half is Enough“, [arXiv:2407.07190](https://arxiv.org/abs/2407.07190), 2024 (Einleitung): Die Strategie sei optimal, bewiesen bei Curtin und Warshauer; die Aufgabe gehe auf Gál und Miltersen (2003) zurück.
+- Lodato, I.; Shekatkar, S. M.; Wong, T. A.: „On Partial Information Retrieval: The Unconstrained 100 Prisoner Problem“, [arXiv:2012.13484](https://arxiv.org/abs/2012.13484) (Einleitung): ebenfalls mit Gál und Miltersen als Ursprung.
+- Curtin, E.; Warshauer, M.: „The Locker Puzzle“, *The Mathematical Intelligencer* 28 (2006), S. 28–31. Zitiert nach Mendlovic (Optimalität) und dem MathWorld-Eintrag „100 Prisoners Problem“ (Fundstelle, Grenzwert 1 − ln 2 für 2*n* Gefangene mit *n* Kästen); die Arbeit selbst ist für diese Demo nicht gelesen. Die Demo prüft die Optimalität selbst nur für *n* = 3 und *n* = 4 durch Aufzählung.
 
 ## Ehrliche Grenzen
 
@@ -59,7 +60,7 @@ Alle Zahlen sind eigene Rechnung unter den genannten Voraussetzungen (gleichvert
 - **Alle dasselbe *m*.** Für ungleiche Zahlen erlaubter Kästen ist nichts gerechnet und die Optimalität der Zyklus-Strategie nicht untersucht.
 - **Der Helfer** greift nur ein, wenn die erlaubten Vertauschungen reichen; sonst bleibt die Anordnung. Er sieht alle Zettel, was in der ursprünglichen Aufgabe nicht vorgesehen ist.
 - **Feste Kästen** sind ein Beispiel (Fenster); andere feste Zuordnungen haben andere Zahlen. Exakt nur bis *n* = 20, darüber nur die Zählung in der Simulation (bei *n* = 100 kein Treffer in den gespielten Läufen, das ist keine Aussage über die Wahrscheinlichkeit).
-- **Seltene Ereignisse in der Simulation:** 0 Treffer heißt nur „seltener als etwa 1 von den gespielten Läufen“; die exakten Werte stehen daneben.
+- **Seltene Ereignisse in der Simulation:** 0 Treffer in *N* gespielten Läufen heißt nur: Die Wahrscheinlichkeit liegt mit 95 % Sicherheit unter etwa 3/*N*; die exakten Werte stehen daneben.
 - **Menschen und Gefängnisse:** Die Demo sagt nichts über Gedächtnis, Aufsicht oder reale Gruppen.
 
 ## Verifikation
@@ -71,7 +72,7 @@ Alle Zahlen sind eigene Rechnung unter den genannten Voraussetzungen (gleichvert
 - **Verdikte, Randfälle, Presets:** jede Zahl im Text der Verdikte an Handwerten (`tests/test_verdicts.py`); *n* = 1, 2, *m* = 1, *m* = *n*, ungerade *n* (`tests/test_edge_cases.py`); alle Presets vollständig und mit unterschiedlichen Werten.
 - **Oberfläche:** AppTest-Rauchtest (jeder Button, jeder Regler an Minimum und Maximum, alle Minima und alle Maxima zusammen, jeder Wärter mit Randeinstellungen, die vier Nachspiel-Knöpfe, PDF, Permalink), Footer-Test, Laufzeit-Importe.
 - **Layout:** Schnellstart oben in der Seitenleiste, fester Kopf, aktives Preset hervorgehoben (`tests/test_layout.py`).
-- **Nicht geprüft:** der Volltext von Curtin und Warshauer; die Optimalität für *n* ≥ 5; ungleiche Zahlen erlaubter Kästen; Verhalten in der Streamlit Cloud (nicht deployt).
+- **Nicht geprüft:** die Optimalität für *n* ≥ 5 (hier nur zitiert); ungleiche Zahlen erlaubter Kästen.
 
 ## Dateistruktur
 
@@ -100,7 +101,7 @@ Alle Zahlen sind eigene Rechnung unter den genannten Voraussetzungen (gleichvert
 ## Bewusst nicht umgesetzt
 
 - Ungleiche Zahlen erlaubter Kästen je Gefangenem und die Frage ihrer Optimalität.
-- Ein Beweis der Optimalität der Zyklus-Strategie; die Demo nennt ihn als Literaturresultat und prüft nur *n* ≤ 4.
+- Ein eigener Beweis der Optimalität der Zyklus-Strategie; die Demo zitiert sie aus der Literatur und prüft nur *n* ≤ 4.
 - Eine Quantenfassung oder Fassungen mit Verständigung nach der Absprache.
 - Andere feste Strategien als die Fenster (etwa zufällig gewählte feste Mengen) und eine exakte Rechnung fester Fenster über *n* = 20.
 
